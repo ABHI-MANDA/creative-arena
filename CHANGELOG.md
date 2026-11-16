@@ -200,4 +200,4 @@ Notable changes to M & A Creative Arena are recorded here in chronological order
 - Drizzle Kit configuration now loads `DATABASE_URL` from the environment instead of targeting a hard-coded local database.
 - Root README organized as a project overview and documentation entry point.
 
-  After careful testing and consideration, it has been noticed that the image generation model is being used for the image generation for ads in this project is not compatible for production level accuracy. We have found a significant gap in the image generation tested on different model using the same prompt. the images generated using meta ai is far better than current model agnes latest image generation model.
+  After testing and careful consideration, it has been noticed that the image generation model is being used for the image generation for ads in this project is not compatible for production level accuracy. We have found a significant gap in the image generation tested on different model using the same prompt. the images generated using meta ai is far better than current model agnes latest image generation model.

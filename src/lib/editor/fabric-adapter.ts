@@ -12,23 +12,169 @@ import {
   type ScrimSettings,
 } from "@/lib/creative/style-config";
 
+export type FontCategory =
+  | "Modern"
+  | "Luxury"
+  | "Corporate"
+  | "Minimal"
+  | "Elegant"
+  | "Bold"
+  | "Display"
+  | "Script"
+  | "Mono";
+
 export type FontOption = {
   name: string;
   family: string;
-  category: "Modern" | "Luxury" | "Corporate" | "Minimal" | "Elegant" | "Bold";
+  category: FontCategory;
+  /** Google Fonts family name. Omit for system-only fonts. */
+  googleFamily?: string;
+  /** Google Fonts css2 axis declaration, e.g. `ital,wght@0,400;1,400`. */
+  weights?: string;
 };
 
+/**
+ * Curated font library used by the creative editor.
+ *
+ * Fonts are loaded on demand from Google Fonts the first time they are
+ * selected (or when an existing design references them) so the editor does
+ * not pay a network cost for 40+ families up front.
+ */
 export const FONT_LIBRARY: FontOption[] = [
-  { name: "Inter", family: "Inter, sans-serif", category: "Modern" },
-  { name: "Roboto", family: "Roboto, sans-serif", category: "Modern" },
-  { name: "Poppins", family: "Poppins, sans-serif", category: "Modern" },
-  { name: "Montserrat", family: "Montserrat, sans-serif", category: "Bold" },
-  { name: "Open Sans", family: "'Open Sans', sans-serif", category: "Minimal" },
-  { name: "Lato", family: "Lato, sans-serif", category: "Corporate" },
-  { name: "Oswald", family: "Oswald, sans-serif", category: "Bold" },
-  { name: "Playfair Display", family: "'Playfair Display', serif", category: "Luxury" },
-  { name: "Bebas Neue", family: "'Bebas Neue', sans-serif", category: "Elegant" },
+  // ── Modern sans ─────────────────────────────────────────────────────────
+  { name: "Inter", family: "'Inter', sans-serif", category: "Modern", googleFamily: "Inter", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "Roboto", family: "'Roboto', sans-serif", category: "Modern", googleFamily: "Roboto", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "Poppins", family: "'Poppins', sans-serif", category: "Modern", googleFamily: "Poppins", weights: "ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900" },
+  { name: "Montserrat", family: "'Montserrat', sans-serif", category: "Modern", googleFamily: "Montserrat", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "Raleway", family: "'Raleway', sans-serif", category: "Modern", googleFamily: "Raleway", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "Nunito", family: "'Nunito', sans-serif", category: "Modern", googleFamily: "Nunito", weights: "ital,wght@0,200..1000;1,200..1000" },
+  { name: "Work Sans", family: "'Work Sans', sans-serif", category: "Modern", googleFamily: "Work Sans", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "DM Sans", family: "'DM Sans', sans-serif", category: "Modern", googleFamily: "DM Sans", weights: "ital,wght@0,100..1000;1,100..1000" },
+  { name: "Manrope", family: "'Manrope', sans-serif", category: "Modern", googleFamily: "Manrope", weights: "wght@200..800" },
+  { name: "Sora", family: "'Sora', sans-serif", category: "Modern", googleFamily: "Sora", weights: "wght@100..800" },
+  { name: "Space Grotesk", family: "'Space Grotesk', sans-serif", category: "Modern", googleFamily: "Space Grotesk", weights: "wght@300..700" },
+  { name: "Archivo", family: "'Archivo', sans-serif", category: "Modern", googleFamily: "Archivo", weights: "ital,wght@0,100..900;1,100..900" },
+
+  // ── Minimal / corporate ─────────────────────────────────────────────────
+  { name: "Open Sans", family: "'Open Sans', sans-serif", category: "Minimal", googleFamily: "Open Sans", weights: "ital,wght@0,300..800;1,300..800" },
+  { name: "Lato", family: "'Lato', sans-serif", category: "Corporate", googleFamily: "Lato", weights: "ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900" },
+  { name: "Source Sans 3", family: "'Source Sans 3', sans-serif", category: "Corporate", googleFamily: "Source Sans 3", weights: "ital,wght@0,200..900;1,200..900" },
+  { name: "Fira Sans", family: "'Fira Sans', sans-serif", category: "Corporate", googleFamily: "Fira Sans", weights: "ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900" },
+  { name: "IBM Plex Sans", family: "'IBM Plex Sans', sans-serif", category: "Corporate", googleFamily: "IBM Plex Sans", weights: "ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700" },
+  { name: "Libre Franklin", family: "'Libre Franklin', sans-serif", category: "Corporate", googleFamily: "Libre Franklin", weights: "ital,wght@0,100..900;1,100..900" },
+  { name: "Karla", family: "'Karla', sans-serif", category: "Minimal", googleFamily: "Karla", weights: "ital,wght@0,200..800;1,200..800" },
+
+  // ── Bold / display ──────────────────────────────────────────────────────
+  { name: "Oswald", family: "'Oswald', sans-serif", category: "Bold", googleFamily: "Oswald", weights: "wght@200..700" },
+  { name: "Anton", family: "'Anton', sans-serif", category: "Display", googleFamily: "Anton" },
+  { name: "Archivo Black", family: "'Archivo Black', sans-serif", category: "Display", googleFamily: "Archivo Black" },
+  { name: "Barlow Condensed", family: "'Barlow Condensed', sans-serif", category: "Bold", googleFamily: "Barlow Condensed", weights: "ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900" },
+  { name: "Bebas Neue", family: "'Bebas Neue', sans-serif", category: "Elegant", googleFamily: "Bebas Neue" },
+
+  // ── Elegant / luxury ────────────────────────────────────────────────────
+  { name: "Playfair Display", family: "'Playfair Display', serif", category: "Luxury", googleFamily: "Playfair Display", weights: "ital,wght@0,400..900;1,400..900" },
+  { name: "Cormorant Garamond", family: "'Cormorant Garamond', serif", category: "Luxury", googleFamily: "Cormorant Garamond", weights: "ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700" },
+  { name: "Libre Baskerville", family: "'Libre Baskerville', serif", category: "Luxury", googleFamily: "Libre Baskerville", weights: "ital,wght@0,400;0,700;1,400;1,700" },
+  { name: "Merriweather", family: "'Merriweather', serif", category: "Luxury", googleFamily: "Merriweather", weights: "ital,wght@0,300..900;1,300..900" },
+  { name: "Cinzel", family: "'Cinzel', serif", category: "Luxury", googleFamily: "Cinzel", weights: "wght@400..900" },
+  { name: "Marcellus", family: "'Marcellus', serif", category: "Luxury", googleFamily: "Marcellus" },
+  { name: "EB Garamond", family: "'EB Garamond', serif", category: "Luxury", googleFamily: "EB Garamond", weights: "ital,wght@0,400..800;1,400..800" },
+  { name: "Josefin Sans", family: "'Josefin Sans', sans-serif", category: "Elegant", googleFamily: "Josefin Sans", weights: "ital,wght@0,100..700;1,100..700" },
+  { name: "Teko", family: "'Teko', sans-serif", category: "Elegant", googleFamily: "Teko", weights: "wght@300..700" },
+
+  // ── Script / handwritten ────────────────────────────────────────────────
+  { name: "Great Vibes", family: "'Great Vibes', cursive", category: "Script", googleFamily: "Great Vibes" },
+  { name: "Dancing Script", family: "'Dancing Script', cursive", category: "Script", googleFamily: "Dancing Script", weights: "wght@400..700" },
+  { name: "Caveat", family: "'Caveat', cursive", category: "Script", googleFamily: "Caveat", weights: "wght@400..700" },
+
+  // ── Monospace ───────────────────────────────────────────────────────────
+  { name: "JetBrains Mono", family: "'JetBrains Mono', monospace", category: "Mono", googleFamily: "JetBrains Mono", weights: "ital,wght@0,100..800;1,100..800" },
+  { name: "IBM Plex Mono", family: "'IBM Plex Mono', monospace", category: "Mono", googleFamily: "IBM Plex Mono", weights: "ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700" },
+  { name: "Courier Prime", family: "'Courier Prime', monospace", category: "Mono", googleFamily: "Courier Prime", weights: "ital,wght@0,400;0,700;1,400;1,700" },
 ];
+
+export const FONT_CATEGORIES: FontCategory[] = [
+  "Modern",
+  "Minimal",
+  "Corporate",
+  "Bold",
+  "Display",
+  "Elegant",
+  "Luxury",
+  "Script",
+  "Mono",
+];
+
+const loadedGoogleFonts = new Set<string>();
+
+/** Extract the first family name from a CSS font-family stack. */
+export function primaryFontName(fontFamily: string | undefined | null): string {
+  if (!fontFamily) return "";
+  return fontFamily
+    .split(",")[0]
+    .replace(/["']/g, "")
+    .trim();
+}
+
+/**
+ * Inject a Google Fonts stylesheet for the given CSS font stack.
+ * Safe to call multiple times; only one <link> per family is added.
+ * Returns the newly created link so callers can await its load event.
+ */
+export function ensureGoogleFont(fontFamily: string | undefined | null): HTMLLinkElement | null {
+  if (typeof document === "undefined") return null;
+  const name = primaryFontName(fontFamily);
+  if (!name) return null;
+
+  const option = FONT_LIBRARY.find(
+    (font) => font.name.toLowerCase() === name.toLowerCase()
+  );
+  if (!option?.googleFamily) return null;
+  if (loadedGoogleFonts.has(option.name)) return null;
+
+  loadedGoogleFonts.add(option.name);
+
+  const familyParam = `family=${encodeURIComponent(option.googleFamily)}${
+    option.weights ? `:${option.weights}` : ""
+  }`;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?${familyParam}&display=swap`;
+  link.dataset.editorFont = option.name;
+  document.head.appendChild(link);
+  return link;
+}
+
+/** Resolve once the browser has the requested font ready for canvas use. */
+export async function loadEditorFont(fontFamily: string | undefined | null): Promise<void> {
+  if (typeof document === "undefined" || !fontFamily) return;
+
+  const link = ensureGoogleFont(fontFamily);
+
+  if (link) {
+    await new Promise<void>((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        resolve();
+      };
+      link.addEventListener("load", finish, { once: true });
+      link.addEventListener("error", finish, { once: true });
+      window.setTimeout(finish, 4000);
+    });
+  }
+
+  if (!("fonts" in document)) return;
+  try {
+    await Promise.all([
+      (document as Document & { fonts: FontFaceSet }).fonts.load(`16px ${fontFamily}`),
+      (document as Document & { fonts: FontFaceSet }).fonts.load(`700 16px ${fontFamily}`),
+    ]);
+  } catch {
+    /* Font loading failure is non-fatal — fall back to the generic stack. */
+  }
+}
 
 export type ObjectMeta = {
   id: string;
@@ -40,6 +186,7 @@ export type ObjectMeta = {
   category: "text" | "image" | "shape" | "brand" | "background";
   aiGenerated: boolean;
   userModified?: boolean;
+  textTransform?: "none" | "uppercase" | "lowercase" | "capitalize";
 };
 
 export function syncGeneratedImageGradient(
